@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Y3B_GRP2 Vision Dashboard</title>
+<style>
+body{font-family:Arial,sans-serif;background:#111;color:#0f0;margin:2rem}
+#status{font-size:1.5rem}
+#log{max-height:300px;overflow-y:auto;border:1px solid #0f0;padding:0.5rem;margin-top:1rem}
+</style>
+</head>
+<body>
+<h1>Y3B_GRP2 Vision Dashboard</h1>
+<div id="status">Waiting...</div>
+<div id="log"></div>
+<script>
+const ws = new WebSocket("ws://127.0.0.1:9002");
+const statusEl = document.getElementById("status");
+const logEl = document.getElementById("log");
+
+ws.onmessage = e => {
+  const data = JSON.parse(e.data);
+  statusEl.textContent = `Status: ${data.status} | Confidence: ${data.confidence} | Time: ${new Date(data.timestamp*1000).toLocaleTimeString()}`;
+  const entry = document.createElement("div");
+  entry.textContent = `${new Date(data.timestamp*1000).toLocaleTimeString()} — ${data.status}`;
+  logEl.prepend(entry);
+};
+ws.onopen = () => statusEl.textContent = "Connected";
+ws.onclose = () => statusEl.textContent = "Disconnected";
+</script>
+</body>
+</html>

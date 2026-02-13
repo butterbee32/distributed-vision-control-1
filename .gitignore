@@ -1,0 +1,13 @@
+# Bytecode and caches
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+
+# Local data and logs
+history/
+
+# OS junk
+.DS_Store
+Thumbs.db
